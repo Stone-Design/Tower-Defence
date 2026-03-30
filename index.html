@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1280, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SteamForge Defense</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Phaser 3 -->
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser.min.js"></script>
+
+  <!-- Game data & utilities -->
+  <script src="js/config.js"></script>
+  <script src="js/save.js"></script>
+
+  <!-- Scenes (load order matters) -->
+  <script src="js/scenes/BootScene.js"></script>
+  <script src="js/scenes/LoadingScene.js"></script>
+  <script src="js/scenes/MenuScene.js"></script>
+  <script src="js/scenes/LevelSelectScene.js"></script>
+  <script src="js/scenes/PreLevelScene.js"></script>
+  <script src="js/scenes/GameScene.js"></script>
+  <script src="js/scenes/LevelCompleteScene.js"></script>
+  <script src="js/scenes/GameOverScene.js"></script>
+  <script src="js/scenes/AvatarScene.js"></script>
+  <script src="js/scenes/ShopScene.js"></script>
+  <script src="js/scenes/SettingsScene.js"></script>
+
+  <!-- Entry point -->
+  <script src="js/main.js"></script>
+</body>
+</html>

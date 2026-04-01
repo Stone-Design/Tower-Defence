@@ -19,7 +19,7 @@ class ShopScene extends Phaser.Scene {
     headerG.fillStyle(COLORS.panelBg, 1);
     headerG.fillRect(0, 0, GW, 64);
     headerG.lineStyle(2, COLORS.panelBorder, 1);
-    headerG.strokeLine(0, 64, GW, 64);
+    headerG.lineBetween(0, 64, GW, 64);
 
     this.add.text(GW / 2, 32, 'PREMIUM STORE', {
       fontFamily: 'Courier New', fontSize: '28px', fontStyle: 'bold',
@@ -440,8 +440,8 @@ class ShopScene extends Phaser.Scene {
   _makeDividerGfx(cx, y, halfW) {
     const g = this.add.graphics();
     g.lineStyle(1, COLORS.panelBorder, 0.7);
-    g.strokeLine(cx - halfW, y, cx - 16, y);
-    g.strokeLine(cx + 16, y, cx + halfW, y);
+    g.lineBetween(cx - halfW, y, cx - 16, y);
+    g.lineBetween(cx + 16, y, cx + halfW, y);
     g.fillStyle(COLORS.gold); g.fillCircle(cx, y, 4);
     return g;
   }
@@ -459,8 +459,8 @@ class ShopScene extends Phaser.Scene {
   _drawSteampunkBg() {
     const g = this.add.graphics();
     g.lineStyle(1, 0x2a1a0a, 0.3);
-    for (let x = 0; x < GW; x += 40) g.strokeLine(x, 0, x, GH);
-    for (let y = 0; y < GH; y += 40) g.strokeLine(0, y, GW, y);
+    for (let x = 0; x < GW; x += 40) g.lineBetween(x, 0, x, GH);
+    for (let y = 0; y < GH; y += 40) g.lineBetween(0, y, GW, y);
 
     // Corner decorations
     const corners = [[0, 0], [GW, 0], [0, GH], [GW, GH]];

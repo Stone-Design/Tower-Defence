@@ -360,8 +360,8 @@ class BootScene extends Phaser.Scene {
       g.fillStyle(0x1a0f08); g.fillRect(0, 0, 128, 128);
       g.lineStyle(1, 0x2a1a0a, 0.6);
       for (let i = 0; i < 128; i += 16) {
-        g.strokeLine(i, 0, i, 128);
-        g.strokeLine(0, i, 128, i);
+        g.lineBetween(i, 0, i, 128);
+        g.lineBetween(0, i, 128, i);
       }
       // Gear decoration
       g.lineStyle(1, 0x3a2a15, 0.3);

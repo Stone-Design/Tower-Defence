@@ -23,7 +23,7 @@ class PreLevelScene extends Phaser.Scene {
     // ── Header ──────────────────────────────────────────────
     const headerG = this.add.graphics();
     headerG.fillStyle(COLORS.panelBg, 0.95); headerG.fillRect(0, 0, GW, 84);
-    headerG.lineStyle(2, COLORS.panelBorder); headerG.strokeLine(0, 84, GW, 84);
+    headerG.lineStyle(2, COLORS.panelBorder); headerG.lineBetween(0, 84, GW, 84);
 
     this.add.text(cx, 26, `LEVEL ${this._levelNum}: ${this._levelDef.name}`, {
       fontFamily: 'Courier New', fontSize: '22px', fontStyle: 'bold',
@@ -337,7 +337,7 @@ class PreLevelScene extends Phaser.Scene {
   _drawGrid() {
     const g = this.add.graphics();
     g.lineStyle(1, 0x2a1a0a, 0.3);
-    for (let x = 0; x < GW; x += 40) g.strokeLine(x, 0, x, GH);
-    for (let y = 0; y < GH; y += 40) g.strokeLine(0, y, GW, y);
+    for (let x = 0; x < GW; x += 40) g.lineBetween(x, 0, x, GH);
+    for (let y = 0; y < GH; y += 40) g.lineBetween(0, y, GW, y);
   }
 }

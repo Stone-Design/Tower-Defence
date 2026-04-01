@@ -150,7 +150,7 @@ class GameScene extends Phaser.Scene {
   _buildPanel() {
     const g = this.add.graphics().setDepth(1);
     g.fillStyle(COLORS.panelBg); g.fillRect(PANEL_X, 0, PANEL_W, GH);
-    g.lineStyle(2, COLORS.panelBorder); g.strokeLine(PANEL_X, 0, PANEL_X, GH);
+    g.lineStyle(2, COLORS.panelBorder); g.lineBetween(PANEL_X, 0, PANEL_X, GH);
 
     this.add.text(PANEL_X + PANEL_W / 2, 14, 'TOWERS', {
       fontFamily: 'Courier New', fontSize: '13px', fontStyle: 'bold', color: '#f5c842',
@@ -259,7 +259,7 @@ class GameScene extends Phaser.Scene {
   _buildHUD() {
     const g = this.add.graphics().setDepth(8);
     g.fillStyle(COLORS.panelBg, 0.94); g.fillRect(0, 0, PANEL_X, 42);
-    g.lineStyle(1, COLORS.panelBorder); g.strokeLine(0, 42, PANEL_X, 42);
+    g.lineStyle(1, COLORS.panelBorder); g.lineBetween(0, 42, PANEL_X, 42);
 
     this.add.text(10, 6, '♥', { fontSize: '14px', color: '#e03c3c' }).setDepth(9);
     this._livesText = this.add.text(26, 6, '20', {

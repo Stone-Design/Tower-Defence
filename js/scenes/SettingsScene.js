@@ -93,7 +93,7 @@ class SettingsScene extends Phaser.Scene {
       if (i > 0) {
         const sepG = this.add.graphics();
         sepG.lineStyle(1, COLORS.panelBorder, 0.2);
-        sepG.strokeLine(PX + 16, ry - ROW_H / 2, PX + PW - 16, ry - ROW_H / 2);
+        sepG.lineBetween(PX + 16, ry - ROW_H / 2, PX + PW - 16, ry - ROW_H / 2);
       }
 
       // Label
@@ -354,8 +354,8 @@ class SettingsScene extends Phaser.Scene {
   _drawDivider(cx, y, halfW) {
     const g = this.add.graphics();
     g.lineStyle(1, COLORS.panelBorder, 0.7);
-    g.strokeLine(cx - halfW, y, cx - 14, y);
-    g.strokeLine(cx + 14, y, cx + halfW, y);
+    g.lineBetween(cx - halfW, y, cx - 14, y);
+    g.lineBetween(cx + 14, y, cx + halfW, y);
     g.fillStyle(COLORS.gold); g.fillCircle(cx, y, 4);
   }
 }

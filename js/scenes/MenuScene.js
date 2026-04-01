@@ -195,8 +195,8 @@ class MenuScene extends Phaser.Scene {
   _drawDivider(cx, y, halfW) {
     const g = this.add.graphics();
     g.lineStyle(2, COLORS.panelBorder, 0.8);
-    g.strokeLine(cx - halfW, y, cx - 20, y);
-    g.strokeLine(cx + 20, y, cx + halfW, y);
+    g.lineBetween(cx - halfW, y, cx - 20, y);
+    g.lineBetween(cx + 20, y, cx + halfW, y);
     g.fillStyle(COLORS.gold); g.fillCircle(cx, y, 5);
   }
 
@@ -204,8 +204,8 @@ class MenuScene extends Phaser.Scene {
     const g = this.add.graphics();
     // Subtle grid
     g.lineStyle(1, 0x2a1a0a, 0.4);
-    for (let x = 0; x < GW; x += 32) g.strokeLine(x, 0, x, GH);
-    for (let y = 0; y < GH; y += 32) g.strokeLine(0, y, GW, y);
+    for (let x = 0; x < GW; x += 32) g.lineBetween(x, 0, x, GH);
+    for (let y = 0; y < GH; y += 32) g.lineBetween(0, y, GW, y);
 
     // Corner pipe decorations
     const corners = [[0, 0], [GW, 0], [0, GH], [GW, GH]];

@@ -247,7 +247,7 @@ class LevelSelectScene extends Phaser.Scene {
   _drawHeader() {
     const g = this.add.graphics();
     g.fillStyle(COLORS.panelBg, 0.95); g.fillRect(0, 0, GW, 96);
-    g.lineStyle(2, COLORS.panelBorder); g.strokeLine(0, 96, GW, 96);
+    g.lineStyle(2, COLORS.panelBorder); g.lineBetween(0, 96, GW, 96);
 
     this.add.text(GW/2, 30, 'SELECT LEVEL', {
       fontFamily: 'Courier New', fontSize: '28px', fontStyle: 'bold',
@@ -277,7 +277,7 @@ class LevelSelectScene extends Phaser.Scene {
   _drawBgPattern() {
     const g = this.add.graphics();
     g.lineStyle(1, 0x2a1a0a, 0.3);
-    for (let x = 0; x < GW; x += 40) g.strokeLine(x, 0, x, GH);
-    for (let y = 0; y < GH; y += 40) g.strokeLine(0, y, GW, y);
+    for (let x = 0; x < GW; x += 40) g.lineBetween(x, 0, x, GH);
+    for (let y = 0; y < GH; y += 40) g.lineBetween(0, y, GW, y);
   }
 }

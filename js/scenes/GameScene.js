@@ -324,7 +324,7 @@ class GameScene extends Phaser.Scene {
         }
       });
     }
-    this._waveAnnounce();
+    this._waveAnnounce(this._waveIndex, this._levelDef.waves.length);
   }
 
   _buildBossQueue(waveDef) {
@@ -450,7 +450,7 @@ class GameScene extends Phaser.Scene {
     this._gears += e.reward;
     this._gearsThisLevel += e.reward;
     this._floatText(`+${e.reward}⚙`, e.x, e.y - 18, '#f5c842');
-    this._fxDeath(e.x, e.y, e.color);
+    this._fxDeath(e);
     if (e.leavesCloud) this._gasClouds.push({ x: e.x, y: e.y, radius: 55, duration: 4000, dps: 10 });
   }
 
@@ -486,7 +486,7 @@ class GameScene extends Phaser.Scene {
           if (ex) ex.duration = 600;
           else e.statusEffects.push({ type: 'burn', dps: def.damage[tier] * def.fireRate[tier], duration: 600 });
         });
-        this._fxFlame(wp.x, wp.y, range);
+        this._fxFlame(wp.x, wp.y);
         continue;
       }
 
@@ -996,7 +996,12 @@ class GameScene extends Phaser.Scene {
     };
   }
 
+  // Accepts either _dist2(objA, objB) or _dist2(ax, ay, bx, by)
   _dist2(ax, ay, bx, by) {
+    if (typeof ax === 'object') {
+      const dx = ax.x - ay.x, dy = ax.y - ay.y;
+      return dx * dx + dy * dy;
+    }
     const dx = ax - bx, dy = ay - by;
     return dx * dx + dy * dy;
   }
